@@ -1,4 +1,5 @@
 using AssetRipper.GUI.Web.Documentation;
+using AssetRipper.GUI.Web.ExternalProviders;
 using AssetRipper.GUI.Web.Pages;
 using AssetRipper.GUI.Web.Pages.Assets;
 using AssetRipper.GUI.Web.Pages.Bundles;
@@ -182,6 +183,17 @@ public static class WebApplicationLauncher
 			return SettingsPage.Instance.WriteToResponse(context.Response);
 		}).ProducesHtmlPage();
 		app.MapPost("/Settings/Update", SettingsPage.HandlePostRequest);
+
+		//External FileSystem Providers
+		app.MapGet("/ExternalProviders", (context) =>
+		{
+			context.Response.DisableCaching();
+			return ExternalProvidersPage.Instance.WriteToResponse(context.Response);
+		}).ProducesHtmlPage();
+		app.MapPost("/ExternalProviders/Add", ExternalProvidersPage.HandleAddPostRequest);
+		app.MapPost("/ExternalProviders/Toggle", ExternalProvidersPage.HandleTogglePostRequest);
+		app.MapPost("/ExternalProviders/Remove", ExternalProvidersPage.HandleRemovePostRequest);
+		app.MapPost("/ExternalProviders/Test", ExternalProvidersPage.HandleTestPostRequest);
 
 		//Assets
 		app.MapGet(AssetAPI.Urls.View, AssetAPI.GetView).ProducesHtmlPage();

@@ -2,6 +2,7 @@ using AssetRipper.Assets.Bundles;
 using AssetRipper.Export.Configuration;
 using AssetRipper.Export.PrimaryContent;
 using AssetRipper.Export.UnityProjects;
+using AssetRipper.GUI.Web.ExternalProviders;
 using AssetRipper.Import.Logging;
 using AssetRipper.Import.Structure.Assembly.Managers;
 using AssetRipper.IO.Files;
@@ -53,7 +54,8 @@ public static class GameFileLoader
 	{
 		Reset();
 		Settings.LogConfigurationValues();
-		GameData = ExportHandler.LoadAndProcess(paths, LocalFileSystem.Instance);
+		FileSystem fileSystem = ExternalProviderRunner.ResolveFileSystem(paths);
+		GameData = ExportHandler.LoadAndProcess(paths, fileSystem);
 	}
 
 	public static async Task ExportUnityProject(string path)
